@@ -1,0 +1,267 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "llama-local": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local llama.cpp router",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "BigBang-v1.Q4_K_S": {
+          "name": "BigBang-v1.Q4_K_S",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "gemma-4-12b-IT-UC-Q4": {
+          "name": "gemma-4-12b-IT-UC-Q4",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "gemma-4-26B-A4B-IT-Q5": {
+          "name": "gemma-4-26B-A4B-IT-Q5",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "gemma-4-26B-A4B-IT-UC-Q4": {
+          "name": "gemma-4-26B-A4B-IT-UC-Q4",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Gemma-4-26B-MoE-Q6_K": {
+          "name": "Gemma-4-26B-MoE-Q6_K",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "gemma-4-E4B-IT-Q8": {
+          "name": "gemma-4-E4B-IT-Q8",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "gemma-4-E4B-IT-UC-Q8": {
+          "name": "gemma-4-E4B-IT-UC-Q8",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "gemma4-coding-Q8_0": {
+          "name": "gemma4-coding-Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "GLM-4.6V-Flash-Q8_0": {
+          "name": "GLM-4.6V-Flash-Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "granite-3.2-8b-instruct-Q4_K_M": {
+          "name": "granite-3.2-8b-instruct-Q4_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "granite-3.2-8b-instruct-Q8_0": {
+          "name": "granite-3.2-8b-instruct-Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "L3.2-8X3B-MOE-Dark-Champion-Inst-18.4B-uncen-ablit_D_AU-Q4_k_m": {
+          "name": "L3.2-8X3B-MOE-Dark-Champion-Inst-18.4B-uncen-ablit_D_AU-Q4_k_m",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M": {
+          "name": "LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Meta-Llama-3.1-8B-Instruct-Q5_K_M": {
+          "name": "Meta-Llama-3.1-8B-Instruct-Q5_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "NVIDIA-Nemotron-3.5-Bolt-74B-A9B": {
+          "name": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0": {
+          "name": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Ornith-1.5-35B-Q4_K_M": {
+          "name": "Ornith-1.5-35B-Q4_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Ornith-1.5-9B-uncensored.Q4_K_S": {
+          "name": "Ornith-1.5-9B-uncensored.Q4_K_S",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Ornith-1.5-9B-uncensored.Q5_K_M": {
+          "name": "Ornith-1.5-9B-uncensored.Q5_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Ornith-1.5-9B-uncensored.Q8_0": {
+          "name": "Ornith-1.5-9B-uncensored.Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "prompt_enhancer_uncensored-Q4_K_M": {
+          "name": "prompt_enhancer_uncensored-Q4_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen2.5-VL-7B-Instruct-Q8_0": {
+          "name": "Qwen2.5-VL-7B-Instruct-Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M": {
+          "name": "Qwen3-Coder-30B-A3B-Instruct-Q4_K_M",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3-Coder-30B-A3B-Instruct-Q8_0": {
+          "name": "Qwen3-Coder-30B-A3B-Instruct-Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3-Coder-REAP-25B-A3B-i1-codemedium-exp-MXFP4_MOE": {
+          "name": "Qwen3-Coder-REAP-25B-A3B-i1-codemedium-exp-MXFP4_MOE",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3-Coder-REAP-25B-A3B.i1-Q6_K": {
+          "name": "Qwen3-Coder-REAP-25B-A3B.i1-Q6_K",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3.5-9B-Q8_0": {
+          "name": "Qwen3.5-9B-Q8_0",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3.6-27B-Fable-Fus-711-UnHeretic-NM-DAU-NEO-MAX-NEO-LOW-MTP-IQ4_XS": {
+          "name": "Qwen3.6-27B-Fable-Fus-711-UnHeretic-NM-DAU-NEO-MAX-NEO-LOW-MTP-IQ4_XS",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3.8-27B-IT-UC-AGR-Q3": {
+          "name": "Qwen3.8-27B-IT-UC-AGR-Q3",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3.8-27B-IT-UC-Q4": {
+          "name": "Qwen3.8-27B-IT-UC-Q4",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwen3.8-9B-DISTILL-Q6_K": {
+          "name": "Qwen3.8-9B-DISTILL-Q6_K",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwythos-9B-Claude-Mythos-Q8": {
+          "name": "Qwythos-9B-Claude-Mythos-Q8",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Qwythos-9B-v2-MTP-Q6_K": {
+          "name": "Qwythos-9B-v2-MTP-Q6_K",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S": {
+          "name": "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_S",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "togethercomputer_Tev1-4B-experimental-bf16": {
+          "name": "togethercomputer_Tev1-4B-experimental-bf16",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        },
+        "Whittle-MoE-27B-A18B-v2.2.1-DQ4_K_XL": {
+          "name": "Whittle-MoE-27B-A18B-v2.2.1-DQ4_K_XL",
+          "limit": {
+            "context": 65536,
+            "output": 16384
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "English to Hungarian": {
+      "1": {
+        "request": "Good morning! Could you please send me the report by noon?",
+        "response": "Jó reggelt! Elküldené nekem, kérem, a jelentést délig?"
+      },
+      "2": {
+        "request": "It's raining cats and dogs, so I'm staying home tonight.",
+        "response": "Ömlik az eső, ezért ma este itthon maradok."
+      },
+      "3": {
+        "request": "Our new app lets you track your daily expenses, set monthly budgets, and get a notification as soon as you're about to overspend.",
+        "response": "Új alkalmazásunkkal nyomon követheti napi kiadásait, havi költségkeretet állíthat be, és azonnal értesítést kap, mielőtt túllépné a keretet."
+      },
+      "4": {
+        "request": "I can't make it tonight, I'm snowed under with work. Rain check?",
+        "response": "Ma este nem tudok eljönni, a nyakamig ülök a munkában. Esetleg majd legközelebb?"
+      },
+      "5": {
+        "request": "To reset your password, click the “Forgot password” link on the login page, enter the email address associated with your account, and follow the instructions in the message we send you. The link expires after 30 minutes.",
+        "response": "Jelszava visszaállításához kattintson a bejelentkezési oldalon az „Elfelejtett jelszó” hivatkozásra, adja meg a fiókjához tartozó e-mail-címet, majd kövesse az általunk küldött üzenetben található utasításokat. A hivatkozás 30 perc elteltével lejár."
+      },
+      "6": {
+        "request": "Dear Ms. Nagy,\n\nThank you for your interest in the Senior Analyst position. After careful consideration, we have decided to move forward with other candidates whose experience more closely matches our current needs. We were impressed by your background and will keep your résumé on file for future openings.\n\nWe wish you every success in your job search.\n\nBest regards,\nDaniel Brooks\nHR Manager",
+        "response": "Tisztelt Nagy Asszony!\n\nKöszönjük érdeklődését a senior elemzői pozíció iránt. Gondos mérlegelés után úgy döntöttünk, hogy olyan jelöltekkel folytatjuk a folyamatot, akiknek tapasztalata jobban megfelel jelenlegi igényeinknek. Szakmai múltja meggyőző volt számunkra, ezért önéletrajzát megőrizzük a jövőbeli nyitott pozíciók esetére.\n\nSok sikert kívánunk az álláskereséséhez.\n\nÜdvözlettel:\nDaniel Brooks\nHR-vezető"
+      },
+      "7": {
+        "request": "The first time I tried to bake bread, I managed to set off the smoke alarm, burn my thumb, and leave the kitchen looking like a flour bomb had gone off. My neighbor, who had popped over to see what the commotion was about, took one look at the charred brick on the counter and burst out laughing. Still, I wasn't ready to throw in the towel. A few failed loaves later, I finally pulled a golden, crusty loaf out of the oven, and I have never been prouder of anything I've cooked.",
+        "response": "Amikor először próbáltam kenyeret sütni, sikerült beindítanom a füstjelzőt, megégetnem a hüvelykujjamat, és a konyhát úgy otthagynom, mintha lisztbomba robbant volna benne. A szomszédom, aki átugrott megnézni, mi ez a felfordulás, egyetlen pillantást vetett a pulton heverő elszenesedett téglára, és hangosan felnevetett. Én azonban még nem voltam hajlandó feladni. Néhány elrontott cipó után végre aranybarna, ropogós héjú kenyeret húztam ki a sütőből, és még soha semmire nem voltam olyan büszke, amit a konyhában alkottam."
+      },
+      "8": {
+        "request": "By using this website, you agree to be bound by these Terms of Service. If you do not agree with any part of the terms, you must discontinue use immediately. We reserve the right to modify these terms at any time without prior notice, and your continued use of the service following any changes constitutes acceptance of the revised terms. Under no circumstances shall the company be liable for any indirect, incidental, or consequential damages arising out of your use of the website.",
+        "response": "A weboldal használatával Ön elfogadja, hogy magára nézve kötelezőnek ismeri el jelen Felhasználási Feltételeket. Ha a feltételek bármely részével nem ért egyet, haladéktalanul fel kell hagynia a weboldal használatával. Fenntartjuk a jogot, hogy a feltételeket bármikor, előzetes értesítés nélkül módosítsuk, és a szolgáltatás módosítások utáni további használata a módosított feltételek elfogadásának minősül. A társaság semmilyen körülmények között nem felel a weboldal használatából eredő közvetett, járulékos vagy következményi károkért."
+      },
+      "9": {
+        "request": "Scientists have long wondered why some deep-sea creatures can survive at depths where the pressure would crush a submarine. The answer, it turns out, lies in a small molecule called TMAO, which stabilizes proteins and prevents them from collapsing under extreme pressure. The deeper a fish lives, the more TMAO it carries in its tissues — up to a point. Researchers believe that beyond roughly eight thousand meters, the concentration required would make the animal's cells so salty that water would flow into them, which may explain why no fish has ever been found below that limit.",
+        "response": "A tudósok régóta találgatják, hogyan élhetnek túl egyes mélytengeri élőlények olyan mélységben, ahol a nyomás összeroppantana egy tengeralattjárót. A válasz – mint kiderült – a TMAO nevű kis molekulában rejlik, amely stabilizálja a fehérjéket, és megakadályozza, hogy rendkívüli nyomás alatt összeessenek. Minél mélyebben él egy hal, annál több TMAO-t hordoz a szöveteiben – egy bizonyos határig. A kutatók szerint nagyjából nyolcezer méter alatt a szükséges koncentráció annyira sóssá tenné az állat sejtjeit, hogy a víz beáramlana beléjük, és ez magyarázhatja, hogy ennél mélyebben még soha nem találtak halat."
+      },
+      "10": {
+        "request": "“You look like you've seen a ghost,” she said, handing him a cup of tea. He shrugged and stared into the steam. “Worse. I just ran into my ex at the supermarket, and I was wearing my pajama bottoms. In the cereal aisle. With a basket containing nothing but ice cream and a bag of onions.” She bit back a smile. “Well, at least you've got a good story for the next family dinner. Water under the bridge, right?” “Water under the bridge,” he muttered, “but I'll never be able to show my face in that store again.”",
+        "response": "– Úgy nézel ki, mintha szellemet láttál volna – mondta a nő, és átnyújtott neki egy csésze teát. A férfi megvonta a vállát, és a gőzbe bámult. – Annál rosszabb. Most futottam össze az exemmel a szupermarketben, én meg a pizsamanadrágomban voltam. A gabonapehely-sorban. A kosaramban pedig csak fagylalt volt meg egy zacskó vöröshagyma. A nő elfojtott egy mosolyt. – Hát, legalább lesz egy jó sztorid a következő családi vacsorára. Ami volt, elmúlt, nem? – Ami volt, elmúlt – morogta a férfi –, de abba az üzletbe soha többé nem merek betenni a lábam."
+      }
+    }
+  },
+  {
+    "Hungarian to English": {
+      "1": {
+        "request": "Hová szeretnél menni nyaralni idén?",
+        "response": "Where would you like to go on vacation this year?"
+      },
+      "2": {
+        "request": "Elnézést, megmondaná, merre van a legközelebbi gyógyszertár?",
+        "response": "Excuse me, could you tell me where the nearest pharmacy is?"
+      },
+      "3": {
+        "request": "Az újonnan nyílt kávézó minden reggel friss, helyben sütött péksüteményekkel várja a vendégeket, és a pult mögött dolgozó fiatalok olyan kedvesek, hogy az ember szinte hazaérkezik.",
+        "response": "The newly opened café welcomes guests every morning with fresh, locally baked pastries, and the young people working behind the counter are so friendly that you almost feel like you've come home."
+      },
+      "4": {
+        "request": "Nem szeretnék kötekedni, de a határidő kicsit szorít, és eddig még a felét sem sikerült megcsinálni. Ha így haladunk, kútba esik az egész projekt.",
+        "response": "I don't mean to nitpick, but the deadline is getting tight, and we haven't even finished half of it yet. If we keep going like this, the whole project will fall through."
+      },
+      "5": {
+        "request": "Tisztelt Ügyfelünk! Értesítjük, hogy szerződésének lejárati dátuma 2026. december 31. Amennyiben meg kívánja hosszabbítani, kérjük, legkésőbb 2026. december 15-ig jelezze szándékát ügyfélszolgálatunknak.",
+        "response": "Dear Customer, we would like to inform you that your contract expires on December 31, 2026. If you wish to renew it, please notify our customer service of your intention no later than December 15, 2026."
+      },
+      "6": {
+        "request": "A nagyapám mindig azt mondta, hogy a jó kovász olyan, mint a jó barát: törődni kell vele, és cserébe sosem hagy cserben. Gyerekkoromban minden szombat reggel arra ébredtem, hogy a konyhában ropog a tűz, és az egész ház illatos a frissen sülő kenyértől. Akkor még nem értettem, miért tartja olyan fontosnak, hogy mindent kézzel csináljon, de ma már tudom: nem a kenyérről szólt az egész, hanem arról, hogy időt szánjon valamire, ami számított neki.",
+        "response": "My grandfather always used to say that a good sourdough starter is like a good friend: you have to take care of it, and in return it never lets you down. As a child, I woke up every Saturday morning to the crackle of the fire in the kitchen and a house filled with the smell of freshly baking bread. Back then I didn't understand why he insisted on doing everything by hand, but I know now: it was never really about the bread, but about making time for something that mattered to him."
+      },
+      "7": {
+        "request": "A szoftver telepítéséhez futtassa a letöltött telepítőfájlt rendszergazdai jogosultsággal, majd válassza ki a célmappát. Ha a telepítés közben hibaüzenetet kap, ellenőrizze, hogy a víruskereső nem blokkolja-e a folyamatot, és szükség esetén kapcsolja ki ideiglenesen. A telepítés befejezése után indítsa újra a számítógépet.",
+        "response": "To install the software, run the downloaded installer with administrator privileges, then select the destination folder. If you receive an error message during installation, check whether your antivirus software is blocking the process and, if necessary, disable it temporarily. After the installation is complete, restart your computer."
+      },
+      "8": {
+        "request": "Karácsony előtt nálunk mindig a nagymamánál gyűlt össze az egész család. Az asztalra halászlé, töltött káposzta és bejgli került, a gyerekek pedig már hajnalban a fa alatt kutattak az ajándékok után. Szenteste, hazafelé a templomból, csendesen hullott a hó, mi pedig kézen fogva totyogtunk egymás mellett a havas úton.",
+        "response": "Before Christmas, the whole family always gathered at my grandmother's house. The table was laden with halászlé (a spicy fish soup), stuffed cabbage, and bejgli (a poppy seed and walnut roll), and the children were already hunting for presents under the tree at dawn. On Christmas Eve, on the way home from church, the snow fell quietly, and we toddled along the snowy road side by side, hand in hand."
+      },
+      "9": {
+        "request": "Az Európai Unió tagállamainak állampolgárai jogosultak arra, hogy bármely más tagállamban három hónapot meg nem haladó időtartamra tartózkodjanak, kizárólag érvényes személyazonosító igazolvány vagy útlevél birtokában. Három hónapot meghaladó tartózkodás esetén azonban az érintettnek igazolnia kell, hogy munkavállalóként vagy önálló vállalkozóként tevékenykedik, illetve elegendő anyagi forrással és érvényes egészségbiztosítással rendelkezik, hogy ne essen a fogadó állam szociális rendszerének terhére.",
+        "response": "Citizens of the member states of the European Union are entitled to reside in any other member state for a period not exceeding three months, solely on the basis of a valid identity card or passport. For stays exceeding three months, however, the person concerned must demonstrate that they are employed or self-employed, or that they have sufficient financial resources and valid health insurance so as not to become a burden on the social assistance system of the host state."
+      },
+      "10": {
+        "request": "– Mondd csak, te tényleg azt hitted, hogy ha egész éjjel fent maradsz, akkor reggelre magától megíródik a beadandó? – kérdezte nevetve a lánytestvérem. – Hát, reménykedni szabad – vontam meg a vállam, és újabb kávét öntöttem magamnak. – Különben is, az utolsó pillanatban mindig jön az ihlet. – Persze – sóhajtott –, csak az a baj, hogy nálad az utolsó pillanat általában már a határidő utáni nap szokott lenni.",
+        "response": "“Tell me, did you really think that if you stayed up all night, the assignment would write itself by morning?” my sister asked, laughing. “Well, there's no harm in hoping,” I shrugged, pouring myself another coffee. “Besides, inspiration always strikes at the last minute.” “Sure,” she sighed, “except that for you, the last minute is usually the day after the deadline.”"
+      }
+    }
+  },
+  {
+    "German, Spanish, Italian and French to Hungarian": {
+      "1": {
+        "request": "Entschuldigung, wie komme ich am schnellsten zum Hauptbahnhof?",
+        "response": "Elnézést, hogyan jutok el a leggyorsabban a főpályaudvarra?"
+      },
+      "2": {
+        "request": "¡Qué ganas tengo de que lleguen las vacaciones! Ya no aguanto más en la oficina.",
+        "response": "Alig várom, hogy végre jöjjön a szabadság! Már nem bírom tovább az irodában."
+      },
+      "3": {
+        "request": "Se hai tempo domani sera, ti va di venire a cena da noi? Prepariamo le lasagne e Marco ha promesso di portare il vino buono. Fammi sapere entro stasera così posso fare la spesa.",
+        "response": "Ha holnap este ráérsz, nincs kedved átjönni hozzánk vacsorázni? Lasagnét csinálunk, és Marco megígérte, hogy hozza a jó bort. Szólj ma estig, hogy be tudjak vásárolni."
+      },
+      "4": {
+        "request": "Je ne voudrais pas jouer les rabat-joie, mais je crois qu'on a commencé par la fin. Avant de commander quoi que ce soit, il faudrait d'abord savoir combien de personnes viendront.",
+        "response": "Nem akarok kedvrontó lenni, de úgy érzem, a dolog végén kezdtük a munkát. Mielőtt bármit megrendelnénk, először azt kellene tudni, hányan jönnek."
+      },
+      "5": {
+        "request": "Sehr geehrter Herr Schneider,\n\nvielen Dank für Ihre Anfrage vom 12. November. Leider müssen wir Ihnen mitteilen, dass das gewünschte Modell derzeit nicht lieferbar ist. Voraussichtlich wird es ab Mitte Januar wieder verfügbar sein. Gerne reservieren wir Ihnen ein Exemplar, sobald die nächste Lieferung eintrifft.\n\nFür Rückfragen stehen wir Ihnen jederzeit zur Verfügung.\n\nMit freundlichen Grüßen\nAnna Weber\nKundenservice",
+        "response": "Tisztelt Schneider Úr!\n\nKöszönjük november 12-i megkeresését. Sajnálattal kell tájékoztatnunk, hogy a kért modell jelenleg nem szállítható. Előreláthatólag január közepétől lesz ismét elérhető. Szívesen lefoglalunk Önnek egy példányt, amint megérkezik a következő szállítmány.\n\nKérdéseivel bármikor állunk rendelkezésére.\n\nÜdvözlettel:\nAnna Weber\nÜgyfélszolgálat"
+      },
+      "6": {
+        "request": "En los últimos años, el teletrabajo ha pasado de ser una excepción a convertirse en una opción habitual para millones de personas. Sin embargo, no todo son ventajas: muchos trabajadores aseguran que les cuesta separar la vida laboral de la personal y que, paradójicamente, acaban trabajando más horas que en la oficina. Los expertos recomiendan establecer horarios claros y dedicar un espacio de la casa exclusivamente al trabajo, aunque admiten que no siempre es fácil lograrlo en pisos pequeños.",
+        "response": "Az elmúlt években a távmunka kivételből sok millió ember számára megszokott lehetőséggé vált. Ugyanakkor nem csupa előny: sokan arról számolnak be, hogy nehezen választják el a munkát a magánélettől, és – paradox módon – végül több órát dolgoznak, mint az irodában. A szakértők egyértelmű munkaidőt javasolnak, és azt, hogy a lakás egy részét kizárólag a munkának szenteljék, bár elismerik, hogy kis lakásokban ez nem mindig könnyű."
+      },
+      "7": {
+        "request": "Il pleuvait depuis trois jours quand elle décida enfin de quitter le village. Sa valise, trop lourde, traînait derrière elle sur le chemin boueux, et chaque pas semblait lui murmurer de faire demi-tour. Mais elle avait promis à sa sœur de venir, et une promesse, chez les Moreau, ne se reprenait jamais.",
+        "response": "Már három napja esett az eső, amikor végül elhatározta, hogy elhagyja a falut. Túl nehéz bőröndje ott vonszolódott utána a sáros úton, és minden egyes lépés mintha azt súgta volna, hogy forduljon vissza. De megígérte a testvérének, hogy megy, és a Moreau családban egy ígéretet soha nem vettek vissza."
+      },
+      "8": {
+        "request": "– Ma dai, non fare il difficile, – disse Luca ridendo. – Hai passato tutta la serata a lamentarti del lavoro, e ora che ti offro un'occasione per cambiare aria ti tiri indietro? Chi non risica non rosica!",
+        "response": "– Ugyan már, ne kéresd magad! – mondta nevetve Luca. – Egész este a munkád miatt panaszkodtál, most meg, hogy lehetőséget kínálok egy kis kikapcsolódásra, kihátrálsz? Aki nem mer, az nem nyer!"
+      },
+      "9": {
+        "request": "Die Energiewende stellt Deutschland vor enorme Herausforderungen. Während der Anteil erneuerbarer Energien am Strommix stetig wächst, hinkt der Ausbau der Stromnetze hinterher: Der im Norden erzeugte Windstrom kann oft nicht schnell genug in die industriell geprägten Regionen im Süden transportiert werden. Kritiker bemängeln zudem, dass langwierige Genehmigungsverfahren und lokale Widerstände den Netzausbau um Jahre verzögern. Befürworter entgegnen, dass die Investitionen langfristig nicht nur das Klima schützen, sondern auch die Abhängigkeit von Energieimporten verringern werden.",
+        "response": "Az energiaátmenet óriási kihívások elé állítja Németországot. Miközben a megújuló energiák aránya az áramtermelésben folyamatosan nő, az áramhálózatok bővítése lemaradásban van: az északon termelt szélenergiát gyakran nem lehet elég gyorsan eljuttatni a déli, ipari térségekbe. A kritikusok szerint ráadásul az elhúzódó engedélyezési eljárások és a helyi ellenállás évekkel késleltetik a hálózatfejlesztést. A támogatók ezzel szemben azt állítják, hogy a beruházások hosszú távon nemcsak az éghajlatot védik, hanem az energiaimporttól való függést is csökkentik."
+      },
+      "10": {
+        "request": "Bien qu'il ait toujours prétendu détester les surprises, Antoine ne put s'empêcher de sourire en découvrant, sur la table de la cuisine, un gâteau minuscule surmonté d'une unique bougie. « Tu n'aurais pas dû », murmura-t-il, et pourtant ses yeux brillaient. Sa fille, cachée derrière la porte depuis une bonne demi-heure, sortit enfin de sa cachette en éclatant de rire : « Joyeux anniversaire, papa ! Je savais bien que tu ferais semblant de ne pas aimer ça. »",
+        "response": "Bár mindig azt állította, hogy utálja a meglepetéseket, Antoine nem tudta megállni, hogy ne mosolyodjon el, amikor a konyhaasztalon egy parányi tortát pillantott meg, rajta egyetlen gyertyával. – Nem kellett volna – mormolta, a szeme mégis csillogott. A lánya, aki jó fél órája az ajtó mögött bujkált, végül nevetve előbújt a rejtekéből: – Boldog születésnapot, apa! Tudtam, hogy úgy fogsz tenni, mintha nem tetszene."
+      }
+    }
+  },
+  {
+    "Hungarian to German, Spanish, Italian and French": {
+      "1": {
+        "request": "Target language: German\n\nHol van a legközelebbi buszmegálló, kérem?",
+        "response": "Wo ist die nächste Bushaltestelle, bitte?"
+      },
+      "2": {
+        "request": "Target language: Spanish\n\nHolnap korán kelek, ezért ma este nem megyek moziba.",
+        "response": "Mañana me levanto temprano, así que esta noche no voy al cine."
+      },
+      "3": {
+        "request": "Target language: Italian\n\nSzívesen eljönnék a szülinapi buliodra, de sajnos aznap este dolgoznom kell. Remélem, nem haragszol! Majd a jövő héten meghívlak egy kávéra, és bepótoljuk.",
+        "response": "Verrei volentieri alla tua festa di compleanno, ma purtroppo quella sera devo lavorare. Spero che non te la prenda! La settimana prossima ti offro un caffè e recuperiamo."
+      },
+      "4": {
+        "request": "Target language: French\n\nNe rágd magad ezen: egy hét múlva a kutya sem fog emlékezni rá, a főnök pedig úgyis csak a levegőbe beszélt.",
+        "response": "Ne te ronge pas les sangs pour ça : dans une semaine, plus personne ne s'en souviendra, et de toute façon le patron a parlé pour ne rien dire."
+      },
+      "5": {
+        "request": "Target language: German\n\nTisztelt Müller Úr!\n\nKöszönjük, hogy felvette velünk a kapcsolatot. A kért árajánlatot mellékelten küldjük, amely 30 napig érvényes. Amennyiben további kérdése merülne fel, kérjük, forduljon hozzánk bizalommal.\n\nÜdvözlettel:\nSzabó Péter\nÉrtékesítési vezető",
+        "response": "Sehr geehrter Herr Müller,\n\nvielen Dank für Ihre Kontaktaufnahme. Das gewünschte Angebot senden wir Ihnen im Anhang; es ist 30 Tage gültig. Sollten Sie weitere Fragen haben, wenden Sie sich bitte jederzeit gerne an uns.\n\nMit freundlichen Grüßen\nPéter Szabó\nVertriebsleiter"
+      },
+      "6": {
+        "request": "Target language: Spanish\n\nA Balaton nyáron Magyarország legnépszerűbb úti célja. Évente turisták százezrei érkeznek a tó partjára, hogy strandoljanak, vitorlázzanak vagy egyszerűen csak élvezzék a nyugodt hangulatot. A környék borászatai ugyancsak híresek, és sok látogató számára a helyi borok megkóstolása legalább annyira fontos, mint maga a fürdőzés.",
+        "response": "En verano, el lago Balatón es el destino más popular de Hungría. Cada año llegan a sus orillas cientos de miles de turistas para bañarse en la playa, navegar a vela o simplemente disfrutar de un ambiente tranquilo. Las bodegas de la zona también son famosas, y para muchos visitantes probar los vinos locales es al menos tan importante como el propio baño."
+      },
+      "7": {
+        "request": "Target language: French\n\nAz öreg halász minden hajnalban kievezett a ködbe, és mire a nap felkelt, már a part felé tartott, a hálójában néhány ezüstös hallal. A falubeliek azt mondták, hogy a tó mindent elmesél neki, amit másnak soha, ő azonban csak mosolygott, és hallgatott.",
+        "response": "Chaque aube, le vieux pêcheur ramait dans la brume, et quand le soleil se levait, il rentrait déjà vers la rive, quelques poissons argentés dans son filet. Les villageois disaient que le lac lui racontait tout ce qu'il ne confiait à personne d'autre, mais lui se contentait de sourire et de se taire."
+      },
+      "8": {
+        "request": "Target language: Italian\n\n– Szerinted tényleg elég lesz ennyi étel hat embernek? – kérdezte aggódva Zsófi. – Elég? Ebből egy hadsereg is jóllakna! – nevetett a barátnője. – Különben is, ha bármi marad, majd holnap megesszük hidegen.",
+        "response": "– Secondo te questo cibo basterà davvero per sei persone? – chiese Zsófi, preoccupata. – Basterà? Con questo si sfamerebbe un esercito! – rise la sua amica. – Comunque, se avanza qualcosa, domani lo mangiamo freddo."
+      },
+      "9": {
+        "request": "Target language: German\n\nA klímaváltozás következtében az alpesi gleccserek az elmúlt száz évben térfogatuk mintegy felét elveszítették. A kutatók szerint ha az üvegházhatású gázok kibocsátása nem csökken érdemben, a század végére a gleccserek nagy része eltűnhet, ami nemcsak az idegenforgalmat, hanem a folyók vízellátását is súlyosan érintené. Egyes szakértők azonban arra figyelmeztetnek, hogy a jelenlegi előrejelzések jelentős bizonytalanságot hordoznak, mivel a helyi időjárási tényezők hatása nehezen modellezhető.",
+        "response": "Infolge des Klimawandels haben die Alpengletscher in den vergangenen hundert Jahren etwa die Hälfte ihres Volumens verloren. Den Forschern zufolge könnte der Großteil der Gletscher bis zum Ende des Jahrhunderts verschwinden, wenn der Ausstoß von Treibhausgasen nicht spürbar sinkt; das würde nicht nur den Tourismus, sondern auch die Wasserversorgung der Flüsse ernsthaft beeinträchtigen. Einige Experten warnen jedoch, dass die aktuellen Prognosen mit erheblichen Unsicherheiten behaftet sind, da sich der Einfluss lokaler Wetterfaktoren nur schwer modellieren lässt."
+      },
+      "10": {
+        "request": "Target language: French\n\nA jelen szerződés aláírásával a felek kijelentik, hogy a benne foglaltakat megismerték, megértették, és kötelező érvényűnek ismerik el. A szerződés bármely rendelkezésének módosítása kizárólag írásban, mindkét fél aláírásával érvényes. Amennyiben a felek között a szerződéssel kapcsolatban jogvita merülne fel, annak rendezésére elsődlegesen békés úton, tárgyalások útján kell törekedniük.",
+        "response": "En signant le présent contrat, les parties déclarent en avoir pris connaissance, l'avoir compris et le reconnaître comme juridiquement contraignant. Toute modification d'une disposition du contrat n'est valable que si elle est faite par écrit et signée par les deux parties. Si un litige venait à survenir entre les parties au sujet du contrat, celles-ci s'efforceront de le régler en priorité à l'amiable, par voie de négociation."
+      }
+    }
+  }
+]

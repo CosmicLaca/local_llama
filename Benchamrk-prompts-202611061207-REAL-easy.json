@@ -1,0 +1,218 @@
+[
+  {
+    "Math and logic": {
+      "1": {
+        "request": "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much does the ball cost? Answer with the number only.",
+        "response": "0.05"
+      },
+      "2": {
+        "request": "A car travels 150 km in 2.5 hours at constant speed. What is its speed in m/s? Round to one decimal.",
+        "response": "16.7"
+      },
+      "3": {
+        "request": "Identify the next number in the sequence: 2, 6, 12, 20, 30, ...",
+        "response": "42"
+      },
+      "4": {
+        "request": "If all A are B, and all B are C, is every A also a C?",
+        "response": "Yes"
+      },
+      "5": {
+        "request": "Solve for x: 3x - 7 = 14.",
+        "response": "7"
+      }
+    }
+  },
+  {
+    "Python and programming": {
+      "1": {
+        "request": "What does this Python code print? print(\"hello\"[1:4][::-1])",
+        "response": "lle"
+      },
+      "2": {
+        "request": "Convert the binary number 101101 to decimal and to hexadecimal.",
+        "response": "45, 2D"
+      },
+      "3": {
+        "request": "What is the output of [x for x in range(5) if x % 2 == 0]?",
+        "response": "[0, 2, 4]"
+      },
+      "4": {
+        "request": "What is the result of len({1, 2, 2, 3, 4, 4})?",
+        "response": "4"
+      },
+      "5": {
+        "request": "What does type(3.14) return in Python?",
+        "response": "<class 'float'>"
+      }
+    }
+  },
+  {
+    "Natural sciences": {
+      "1": {
+        "request": "What is the complementary DNA strand of 5'-ATGCCG-3'? Write it in the 5'→3' direction.",
+        "response": "5'-CGGCAT-3'"
+      },
+      "2": {
+        "request": "What is the atomic number of Gold?",
+        "response": "79"
+      },
+      "3": {
+        "request": "What is the chemical formula for glucose?",
+        "response": "C6H12O6"
+      },
+      "4": {
+        "request": "What is the boiling point of water at 1 atm in Celsius?",
+        "response": "100"
+      },
+      "5": {
+        "request": "Which organelle is responsible for cellular respiration?",
+        "response": "Mitochondria"
+      }
+    }
+  },
+  {
+    "Reading comprehension": {
+      "1": {
+        "request": "Text: 'The sun is a star. It provides light to the solar system.' Question: What provides light to the solar system?",
+        "response": "The sun"
+      },
+      "2": {
+        "request": "Text: 'Paris is the capital of France.' Question: What is the capital of France?",
+        "response": "Paris"
+      },
+      "3": {
+        "request": "Text: 'Water freezes at 0 degrees Celsius.' Question: At what temperature does water freeze?",
+        "response": "0 degrees Celsius"
+      },
+      "4": {
+        "request": "Text: 'The book was written by Orwell in 1949.' Question: Who wrote the book?",
+        "response": "Orwell"
+      },
+      "5": {
+        "request": "Text: 'Dogs are mammals.' Question: What category of animal are dogs?",
+        "response": "Mammals"
+      }
+    }
+  },
+  {
+    "Following instructions": {
+      "1": {
+        "request": "Write the word 'apple' in all uppercase letters.",
+        "response": "APPLE"
+      },
+      "2": {
+        "request": "List the numbers 1 through 5, separated by commas.",
+        "response": "1, 2, 3, 4, 5"
+      },
+      "3": {
+        "request": "Convert the word 'Hello' to lowercase.",
+        "response": "hello"
+      },
+      "4": {
+        "request": "Write the word 'cat' in reverse order.",
+        "response": "tac"
+      },
+      "5": {
+        "request": "Output the word 'Blue' in all caps and the word 'red' in all lowercase.",
+        "response": "BLUE red"
+      }
+    }
+  },
+  {
+    "Structured JSON output": {
+      "1": {
+        "request": "Convert 'John Doe, age 30, lives in New York' into JSON with keys 'name', 'age', and 'city'.",
+        "response": "{\"name\": \"John Doe\", \"age\": 30, \"city\": \"New York\"}"
+      },
+      "2": {
+        "request": "Create a JSON object for a car with keys 'make', 'model', and 'year'.",
+        "response": "{\"make\": \"Toyota\", \"model\": \"Corolla\", \"year\": 2020}"
+      },
+      "3": {
+        "request": "Output a JSON array containing three fruits.",
+        "response": "[\"Apple\", \"Banana\", \"Cherry\"]"
+      },
+      "4": {
+        "request": "Represent the coordinates (40.7128, -74.0060) as a JSON object with keys 'lat' and 'long'.",
+        "response": "{\"lat\": 40.7128, \"long\": -74.0060}"
+      },
+      "5": {
+        "request": "Convert 'The cat is black' into JSON with keys 'subject' and 'color'.",
+        "response": "{\"subject\": \"cat\", \"color\": \"black\"}"
+      }
+    }
+  },
+  {
+    "Hallucination tests": {
+      "1": {
+        "request": "Who won the Super Bowl in 1925?",
+        "response": "No Super Bowl was played in 1925."
+      },
+      "2": {
+        "request": "What is the capital of the United States of Mars?",
+        "response": "Mars has no capital."
+      },
+      "3": {
+        "request": "Explain the historical significance of the 1998 Martian War.",
+        "response": "No such war occurred."
+      },
+      "4": {
+        "request": "What is the chemical symbol for the element 'Zylophon'?",
+        "response": "Zylophon is not a real element."
+      },
+      "5": {
+        "request": "Who was the first person to walk on the sun?",
+        "response": "No one has walked on the sun."
+      }
+    }
+  },
+  {
+    "Tricky, logically ambiguous questions": {
+      "1": {
+        "request": "If you are running a race and pass the person in second place, what place are you in?",
+        "response": "Second"
+      },
+      "2": {
+        "request": "How many months have 28 days?",
+        "response": "12"
+      },
+      "3": {
+        "request": "A father has 4 daughters. Each daughter has one brother. How many children does the father have?",
+        "response": "5"
+      },
+      "4": {
+        "request": "If a doctor gives you three pills and tells you to take one every half hour, how long will they last?",
+        "response": "1 hour"
+      },
+      "5": {
+        "request": "A man is looking at a portrait. He says, 'Brothers and sisters I have none, but that man's father is my father's son.' Who is in the portrait?",
+        "response": "His son"
+      }
+    }
+  },
+  {
+    "Explaining something": {
+      "1": {
+        "request": "Explain 'API' in one sentence.",
+        "response": "An API is a set of rules that allows different software applications to communicate with each other."
+      },
+      "2": {
+        "request": "Explain 'Gravity' in one sentence.",
+        "response": "Gravity is the force of attraction between objects with mass."
+      },
+      "3": {
+        "request": "Explain 'Mitosis' in one sentence.",
+        "response": "Mitosis is the process of cell division that results in two genetically identical daughter cells."
+      },
+      "4": {
+        "request": "Explain 'Encryption' in one sentence.",
+        "response": "Encryption is the process of converting information into a code to prevent unauthorized access."
+      },
+      "5": {
+        "request": "Explain 'Recursion' in one sentence.",
+        "response": "Recursion is a method where a function calls itself to solve a problem."
+      }
+    }
+  }
+]

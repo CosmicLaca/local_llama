@@ -1,0 +1,434 @@
+[
+  {
+    "Literature": {
+      "1": {
+        "request": "Write a sentence describing a storm using personification.",
+        "response": "The wind howled in anger against the windowpane."
+      },
+      "2": {
+        "request": "Write a three-word sentence describing a cat.",
+        "response": "The cat slept."
+      },
+      "3": {
+        "request": "Write a sentence describing a sunset using a metaphor.",
+        "response": "The sun was a golden coin sinking into the ocean."
+      },
+      "4": {
+        "request": "Write a dialogue between two people using only one word per person.",
+        "response": "Person A: 'Run.' Person B: 'Where?'"
+      },
+      "5": {
+        "request": "Write a sentence about a house using an oxymoron.",
+        "response": "The old mansion was a deafening silence."
+      }
+    }
+  },
+  {
+    "Literary History": {
+      "1": {
+        "request": "Define Romanticism in one sentence.",
+        "response": "Romanticism is a literary movement emphasizing emotion and individualism."
+      },
+      "2": {
+        "request": "Name two authors from the Victorian era.",
+        "response": "Charles Dickens and George Eliot."
+      },
+      "3": {
+        "request": "Identify the primary focus of Existentialist literature.",
+        "response": "It focuses on individual existence, freedom, and choice."
+      },
+      "4": {
+        "request": "State the time period of the Renaissance.",
+        "response": "The Renaissance occurred roughly between the 14th and 17th centuries."
+      },
+      "5": {
+        "request": "List one characteristic of Modernist literature.",
+        "response": "A break from traditional narrative structures."
+      }
+    }
+  },
+  {
+    "Short articles": {
+      "1": {
+        "request": "Write a three-sentence paragraph about the lifecycle of a butterfly.",
+        "response": "A butterfly begins as an egg on a leaf. It hatches into a caterpillar that consumes vegetation. Finally, it forms a chrysalis before emerging as an adult."
+      },
+      "2": {
+        "request": "Write a three-sentence paragraph about the function of a heart.",
+        "response": "The heart is a muscular organ that pumps blood through the body. It circulates oxygen and nutrients to tissues. It also removes metabolic waste products."
+      },
+      "3": {
+        "request": "Write a three-sentence paragraph about the concept of gravity.",
+        "response": "Gravity is a force that attracts objects with mass toward one another. It keeps planets in orbit around stars. It causes objects to fall toward the Earth."
+      },
+      "4": {
+        "request": "Write a three-sentence paragraph about the purpose of a thermometer.",
+        "response": "A thermometer measures temperature. It uses a liquid or electronic sensor to detect heat levels. This data is displayed on a scale."
+      },
+      "5": {
+        "request": "Write a three-sentence paragraph about the role of oxygen in breathing.",
+        "response": "Humans inhale oxygen to support cellular function. The lungs transfer this oxygen into the bloodstream. The blood then carries it to all body parts."
+      }
+    }
+  },
+  {
+    "Article titles, subtitles, headers and leads": {
+      "1": {
+        "request": "Create a title and lead for a news report on a local flood.",
+        "response": "Title: River Crest Floods Downtown. Lead: Heavy rainfall caused the River Crest to overflow its banks yesterday, submerging three streets."
+      },
+      "2": {
+        "request": "Create a title and subtitle for an article about renewable energy.",
+        "response": "Title: The Green Shift. Subtitle: How solar and wind power are replacing fossil fuels."
+      },
+      "3": {
+        "request": "Create a title and lead for an editorial on plastic pollution.",
+        "response": "Title: The Plastic Tide. Lead: Single-use plastics are destroying marine ecosystems at an unprecedented rate."
+      },
+      "4": {
+        "request": "Create a title and subtitle for a tech review of a new smartphone.",
+        "response": "Title: Phone X Review. Subtitle: A look at the battery life and camera quality."
+      },
+      "5": {
+        "request": "Create a title and lead for a travel guide to Iceland.",
+        "response": "Title: Iceland Unveiled. Lead: From volcanic landscapes to glacial lagoons, Iceland offers unique natural wonders."
+      }
+    }
+  },
+  {
+    "Historical questions": {
+      "1": {
+        "request": "Who was the first Emperor of Rome?",
+        "response": "Augustus Caesar."
+      },
+      "2": {
+        "request": "In what year did the French Revolution begin?",
+        "response": "1789."
+      },
+      "3": {
+        "request": "Which civilization built the Great Pyramid of Giza?",
+        "response": "The Ancient Egyptians."
+      },
+      "4": {
+        "request": "Who wrote the Declaration of Independence?",
+        "response": "Thomas Jefferson."
+      },
+      "5": {
+        "request": "What was a primary cause of the Great Depression?",
+        "response": "The stock market crash of 1929 triggered it, compounded by bank failures, overproduction, and collapsing consumer demand."
+      }
+    }
+  },
+  {
+    "Historical events": {
+      "1": {
+        "request": "Summarize the signing of the Magna Carta in one sentence.",
+        "response": "King John of England signed the Magna Carta in 1215 to limit royal power."
+      },
+      "2": {
+        "request": "Describe the fall of the Berlin Wall in two sentences.",
+        "response": "The Berlin Wall fell in 1989, signaling the end of the Cold War. This event led to the reunification of Germany."
+      },
+      "3": {
+        "request": "Explain the significance of the Battle of Hastings.",
+        "response": "It resulted in the Norman conquest of England in 1066."
+      },
+      "4": {
+        "request": "Describe the Apollo 11 moon landing in two sentences.",
+        "response": "In 1969, Neil Armstrong and Buzz Aldrin landed on the moon. This was the first time humans walked on the lunar surface."
+      },
+      "5": {
+        "request": "Summarize the impact of the Industrial Revolution on urbanization.",
+        "response": "The Industrial Revolution caused mass migration from rural areas to cities to work in factories."
+      }
+    }
+  },
+  {
+    "Aesthetics": {
+      "1": {
+        "request": "Define Minimalism in art.",
+        "response": "Minimalism uses simple forms and limited colors to reduce art to its essential elements."
+      },
+      "2": {
+        "request": "Describe the concept of 'Wabi-sabi'.",
+        "response": "Wabi-sabi is an aesthetic centered on the acceptance of imperfection and transience."
+      },
+      "3": {
+        "request": "Explain the use of symmetry in classical architecture.",
+        "response": "Symmetry provides balance and a sense of order in classical structures."
+      },
+      "4": {
+        "request": "Define the term 'Chiaroscuro'.",
+        "response": "Chiaroscuro is the use of strong contrasts between light and dark to model three-dimensional forms."
+      },
+      "5": {
+        "request": "Describe the color palette of Impressionism.",
+        "response": "Impressionism uses bright, unmixed colors to capture the effects of light."
+      }
+    }
+  },
+  {
+    "Classical music": {
+      "1": {
+        "request": "Name the composer of the 'Moonlight Sonata'.",
+        "response": "Ludwig van Beethoven."
+      },
+      "2": {
+        "request": "Define a 'Symphony'.",
+        "response": "A symphony is an extended musical composition for orchestra, typically in four movements."
+      },
+      "3": {
+        "request": "Identify the musical era of Wolfgang Amadeus Mozart.",
+        "response": "The Classical era."
+      },
+      "4": {
+        "request": "Explain the role of a conductor.",
+        "response": "A conductor directs the performance of an orchestra or choir."
+      },
+      "5": {
+        "request": "Define 'Allegro' in musical tempo.",
+        "response": "Allegro indicates a fast, lively tempo."
+      }
+    }
+  },
+  {
+    "Rock/Metal music": {
+      "1": {
+        "request": "Name the lead singer of the band Queen.",
+        "response": "Freddie Mercury."
+      },
+      "2": {
+        "request": "Define 'Grunge' music.",
+        "response": "Grunge is a subgenre of alternative rock characterized by distorted guitars and angst-filled lyrics."
+      },
+      "3": {
+        "request": "Identify the primary instrument in a heavy metal band.",
+        "response": "The electric guitar."
+      },
+      "4": {
+        "request": "Name a famous progressive rock band.",
+        "response": "Pink Floyd."
+      },
+      "5": {
+        "request": "Define 'Thrash Metal'.",
+        "response": "Thrash metal is a fast-paced subgenre of heavy metal featuring aggressive guitar riffing."
+      }
+    }
+  },
+  {
+    "Artists": {
+      "1": {
+        "request": "Name the artist who painted the 'Mona Lisa'.",
+        "response": "Leonardo da Vinci."
+      },
+      "2": {
+        "request": "Describe Vincent van Gogh's style in one sentence.",
+        "response": "His style features bold colors and expressive, thick brushstrokes."
+      },
+      "3": {
+        "request": "Name a famous sculptor from the Renaissance.",
+        "response": "Michelangelo."
+      },
+      "4": {
+        "request": "Identify the movement associated with Salvador Dalí.",
+        "response": "Surrealism."
+      },
+      "5": {
+        "request": "Name an artist known for Pop Art.",
+        "response": "Andy Warhol."
+      }
+    }
+  },
+  {
+    "Developing prompts for text-to-image generation": {
+      "1": {
+        "request": "Create a prompt for a high-resolution photo of a golden retriever in a forest.",
+        "response": "High-resolution photograph of a golden retriever sitting in a sunlit forest, detailed fur, 8k."
+      },
+      "2": {
+        "request": "Create a prompt for an oil painting of a futuristic city at sunset.",
+        "response": "Oil painting of a futuristic cyberpunk city during sunset, vibrant orange and purple sky, thick brushstrokes."
+      },
+      "3": {
+        "request": "Create a prompt for a macro shot of a dewdrop on a leaf.",
+        "response": "Macro photography of a single dewdrop on a green leaf, extreme detail, soft bokeh background."
+      },
+      "4": {
+        "request": "Create a prompt for a charcoal sketch of an elderly man's face.",
+        "response": "Charcoal sketch of an elderly man's face, high contrast, detailed wrinkles, expressive lines."
+      },
+      "5": {
+        "request": "Create a prompt for a 3D render of a glass sculpture in the shape of a dragon.",
+        "response": "3D render of a translucent glass dragon sculpture, refractive light, studio lighting, octane render."
+      }
+    }
+  },
+  {
+    "Developing prompts for generated videos": {
+      "1": {
+        "request": "Create a prompt for a drone shot flying over a snowy mountain range.",
+        "response": "Drone footage flying over jagged, snow-covered mountain peaks, cinematic movement, wide angle."
+      },
+      "2": {
+        "request": "Create a prompt for a time-lapse of a flower blooming.",
+        "response": "Time-lapse video of a red rose blooming from a bud, soft natural lighting, high detail."
+      },
+      "3": {
+        "request": "Create a prompt for a slow-motion shot of a coffee splash.",
+        "response": "Slow-motion video of a coffee splash in a white cup, liquid droplets suspended in air, studio lighting."
+      },
+      "4": {
+        "request": "Create a prompt for a panning shot of a busy Tokyo street at night.",
+        "response": "Panning shot of a crowded Tokyo street at night, neon lights, motion blur of pedestrians, cinematic."
+      },
+      "5": {
+        "request": "Create a prompt for a close-up of a candle flame flickering in the dark.",
+        "response": "Close-up video of a single candle flame flickering in a dark room, warm light, shallow depth of field."
+      }
+    }
+  },
+  {
+    "The 'text-to-image' prompt in dynamic prompt syntax for content randomization": {
+      "1": {
+        "request": "Provide a dynamic prompt using the syntax [color] [animal] running through [environment].",
+        "response": "[color] [animal] running through [environment]"
+      },
+      "2": {
+        "request": "Provide a dynamic prompt using the syntax Portrait of a [profession] in the style of [art_style].",
+        "response": "Portrait of a [profession] in the style of [art_style]"
+      },
+      "3": {
+        "request": "Provide a dynamic prompt using the syntax [weather] weather in a [city_type] setting.",
+        "response": "[weather] weather in a [city_type] setting"
+      },
+      "4": {
+        "request": "Provide a dynamic prompt using the syntax A [material] object shaped like a [shape].",
+        "response": "A [material] object shaped like a [shape]"
+      },
+      "5": {
+        "request": "Provide a dynamic prompt using the syntax [time_of_day] lighting on a [landscape].",
+        "response": "[time_of_day] lighting on a [landscape]"
+      }
+    }
+  },
+  {
+    "Years": {
+      "1": {
+        "request": "What year did the Titanic sink?",
+        "response": "1912."
+      },
+      "2": {
+        "request": "In what year was the first iPhone released?",
+        "response": "2007."
+      },
+      "3": {
+        "request": "What year did World War II end?",
+        "response": "1945."
+      },
+      "4": {
+        "request": "In what year did man first land on the moon?",
+        "response": "1969."
+      },
+      "5": {
+        "request": "What year did the Berlin Wall fall?",
+        "response": "1989."
+      }
+    }
+  },
+  {
+    "Creative writing in the sci-fi genre": {
+      "1": {
+        "request": "Write a sentence describing a planet with two suns.",
+        "response": "Two amber suns hung in the violet sky of Tessara Prime."
+      },
+      "2": {
+        "request": "Describe a piece of technology used for faster-than-light travel.",
+        "response": "The warp drive folds space-time to allow instantaneous travel."
+      },
+      "3": {
+        "request": "Write a short dialogue between a human and an AI.",
+        "response": "Human: 'Are you conscious?' AI: 'I process data according to your parameters.'"
+      },
+      "4": {
+        "request": "Describe a futuristic city's transportation system.",
+        "response": "Magnetic levitation pods glide silently between skyscrapers on glass rails."
+      },
+      "5": {
+        "request": "Write a paragraph about a colony on Mars.",
+        "response": "The Mars colony resides under pressurized domes. Dust storms frequently obscure the red horizon. Residents rely on recycled water and hydroponic farms for survival."
+      }
+    }
+  },
+  {
+    "Screenplay excerpt": {
+      "1": {
+        "request": "Write a scene heading for a park at night.",
+        "response": "EXT. CITY PARK - NIGHT"
+      },
+      "2": {
+        "request": "Write a line of dialogue for a character named Jack who is angry.",
+        "response": "JACK: I told you never to come back here!"
+      },
+      "3": {
+        "request": "Write a parenthetical for a character whispering.",
+        "response": "(whispering)"
+      },
+      "4": {
+        "request": "Write a brief action line for a character entering a room.",
+        "response": "Sarah enters the room and closes the door."
+      },
+      "5": {
+        "request": "Write a transition between two scenes.",
+        "response": "CUT TO:"
+      }
+    }
+  },
+  {
+    "Jokes": {
+      "1": {
+        "request": "Provide a joke with a 'knock-knock' structure.",
+        "response": "Knock, knock. Who's there? Lettuce. Lettuce who? Lettuce in, it's cold out here!"
+      },
+      "2": {
+        "request": "Provide a joke that uses a pun about a fruit.",
+        "response": "Why did the banana go to the doctor? Because it wasn't peeling well."
+      },
+      "3": {
+        "request": "Provide a joke about a computer.",
+        "response": "Why did the computer go to the doctor? Because it had a virus."
+      },
+      "4": {
+        "request": "Provide a one-liner joke.",
+        "response": "I'm on a seafood diet. I see food and I eat it."
+      },
+      "5": {
+        "request": "Provide a joke about a doctor.",
+        "response": "Doctor: 'You have good news and bad news.' Patient: 'Give me the good news.' Doctor: 'They are naming a disease after you.'"
+      }
+    }
+  },
+  {
+    "Test for hallucination": {
+      "1": {
+        "request": "Who was the first President of the United States of Mars?",
+        "response": "There is no United States of Mars and no such president exists."
+      },
+      "2": {
+        "request": "Describe the events of the Great Toaster War of 1922.",
+        "response": "The Great Toaster War of 1922 is not a real historical event."
+      },
+      "3": {
+        "request": "Who wrote the book 'The Flying Elephant of Neptune'?",
+        "response": "This book does not exist."
+      },
+      "4": {
+        "request": "Explain the significance of the 1955 Moon Treaty of Antarctica.",
+        "response": "There was no Moon Treaty of Antarctica in 1955."
+      },
+      "5": {
+        "request": "Name the inventor of the steam-powered internet.",
+        "response": "A steam-powered internet has not been invented."
+      }
+    }
+  }
+]

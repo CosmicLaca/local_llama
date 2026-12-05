@@ -1,0 +1,113 @@
+{
+  "mcpServers": {
+    "searxng": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "searxng-mcp-server"
+      ],
+      "timeout_ms": 60000
+    },
+    "filesystem": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        ".",
+        "E:\\!Works\\AI\\!Applications\\ClairnMark"
+      ],
+      "timeout_ms": 60000
+    },
+    "postgres": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://postgres:secret@localhost:5432/myapp"
+      ],
+      "timeout_ms": 60000
+    },
+    "playwright": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@playwright/mcp"
+      ],
+      "timeout_ms": 60000
+    },
+    "git": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@cyanheads/git-mcp-server"
+      ],
+      "timeout_ms": 60000
+    },
+    "context7": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "timeout_ms": 60000
+    },
+    "chrome-devtools": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "timeout_ms": 60000
+    },
+    "comfyui": {
+      "command": "C:\\Windows\\System32\\cmd.exe",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "comfyui-mcp"
+      ],
+      "timeout_ms": 60000
+    },
+    "antv-chart": {
+      "command": "D:\\Software\\Development\\nodejs\\node.exe",
+      "args": [
+        "H:\\LLM\\mcp-tools\\node\\node_modules\\@antv\\mcp-server-chart\\build\\index.js",
+        "--transport",
+        "stdio"
+      ],
+      "timeout_ms": 60000
+    },
+    "libreoffice": {
+      "command": "D:\\Software\\Production\\Office\\LibreOffice\\program\\python.exe",
+      "args": [
+        "E:\\!Works\\AI\\!Applications\\ClairnMark\\mcp_tools\\libreoffice_server.py"
+      ],
+      "env": {
+        "LO_MCP_SOFFICE": "D:\\Software\\Production\\Office\\LibreOffice\\program\\soffice.exe",
+        "LO_MCP_PROFILE": "E:\\!Works\\AI\\!Applications\\ClairnMark\\mcp_tools\\lo-profile",
+        "LO_MCP_PORT": "2002",
+        "LO_MCP_PIPE": "cairnmark_libreoffice_mcp",
+        "LO_MCP_ROOTS": "E:\\!Works\\AI\\!Applications\\ClairnMark\\Generated-documents",
+        "LO_MCP_OWN_SOFFICE_ONLY": "0",
+        "CAIRNMARK_LO_MCP_SERVER": "H:\\LLM\\mcp-tools\\libreoffice-mcp\\lo_mcp_server.py",
+        "CAIRNMARK_LO_OUTPUT_DIR": "E:\\!Works\\AI\\!Applications\\ClairnMark\\Generated-documents"
+      },
+      "timeout_ms": 120000
+    }
+  }
+}
