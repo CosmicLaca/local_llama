@@ -29,8 +29,9 @@ echo   models\Qwen-VL\Qwen-VL.gguf
 echo   models\Qwen-VL\mmproj-Qwen-VL-f16.gguf
 echo.
 echo Router mode loads at most one selected model at a time.
+echo MoE optimization: all MoE expert weights offloaded to CPU RAM to free VRAM for context.
 echo.
 
-"%SERVER%" --models-dir "%MODELS%" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port 8080 --fit on --fit-ctx 8192 --parallel 1 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --jinja --no-webui
+"%SERVER%" --models-dir "%MODELS%" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port 8080 --fit on --fit-ctx 8192 --parallel 1 --cpu-moe --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --jinja --no-webui
 
 endlocal
