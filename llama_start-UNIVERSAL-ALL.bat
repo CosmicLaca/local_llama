@@ -7,6 +7,7 @@ set "SERVER=%~dp0llama\llama-server.exe"
 set "DEFAULT_PRESET=universal.ini"
 set "DEFAULT_FIT_CTX=8192"
 set "DEFAULT_MOE_CACHE_MIB=2048"
+set "DEFAULT_MOE_CACHE_CPU_SHARE=0.9"
 set "DEFAULT_PORT=8080"
 
 if not exist "%MODELS%" (
@@ -64,6 +65,11 @@ set "PRESET_SOURCE=NONE"
 set "PRESET_USED=NONE (BAT presets only)"
 set "PRESET_FILE="
 set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
+set "MOE_CACHE_CPU_SHARE=%DEFAULT_MOE_CACHE_CPU_SHARE%"
+set "CPU_MOE=Default"
+set "OVERRIDE_CPU_MOE="
+set "OVERRIDE_MOE_CACHE_MIB="
+set "OVERRIDE_MOE_CACHE_CPU_SHARE="
 
 if "%COUNT%"=="0" (
     echo.
@@ -105,15 +111,75 @@ if "%COUNT%"=="0" (
         )
     )
 
-    REM --- Only when an INI is selected: ask/patch moe-cache-mib only if the INI contains it ---
+    REM --- Only when an INI is selected: detect supported MoE keys and ask overrides ---
     if /I not "!PRESET_SOURCE!"=="NONE" (
-        findstr /I /C:"moe-cache-mib" "!PRESET_SOURCE!" >nul 2>&1
-        if !errorlevel! equ 0 (
-            echo.
-            set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
-            set /p "MOE_CACHE_MIB=Enter moe-cache-mib (MiB) for MoE models [%DEFAULT_MOE_CACHE_MIB%]: "
-            if "!MOE_CACHE_MIB!"=="" set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
+        set "HAS_CPU_MOE=0"
+        set "HAS_MOE_CACHE_MIB=0"
+        set "HAS_MOE_CACHE_CPU_SHARE=0"
+        findstr /I /R "^cpu-moe" "!PRESET_SOURCE!" >nul 2>&1
+        if !errorlevel! equ 0 set "HAS_CPU_MOE=1"
+        findstr /I /R "^moe-cache-mib" "!PRESET_SOURCE!" >nul 2>&1
+        if !errorlevel! equ 0 set "HAS_MOE_CACHE_MIB=1"
+        findstr /I /R "^moe-cache-cpu-share" "!PRESET_SOURCE!" >nul 2>&1
+        if !errorlevel! equ 0 set "HAS_MOE_CACHE_CPU_SHARE=1"
 
+        if "!HAS_CPU_MOE!"=="1" (
+            echo.
+            echo Select cpu-moe value:
+            echo   1^) Default ^(keep INI values^)
+            echo   2^) true
+            echo   3^) false
+            set "CPU_MOE_CHOICE=1"
+            set /p "CPU_MOE_CHOICE=Select cpu-moe by number [1 = Default]: "
+            if "!CPU_MOE_CHOICE!"=="" set "CPU_MOE_CHOICE=1"
+            if "!CPU_MOE_CHOICE!"=="1" set "CPU_MOE=Default"
+            if /I "!CPU_MOE_CHOICE!"=="Default" set "CPU_MOE=Default"
+            if "!CPU_MOE_CHOICE!"=="2" set "CPU_MOE=true"
+            if /I "!CPU_MOE_CHOICE!"=="true" set "CPU_MOE=true"
+            if "!CPU_MOE_CHOICE!"=="3" set "CPU_MOE=false"
+            if /I "!CPU_MOE_CHOICE!"=="false" set "CPU_MOE=false"
+            if /I not "!CPU_MOE!"=="Default" set "OVERRIDE_CPU_MOE=!CPU_MOE!"
+        ) else (
+            echo.
+            echo Selected INI has no cpu-moe preset. Skipping cpu-moe prompt.
+        )
+
+        if "!HAS_MOE_CACHE_MIB!"=="1" (
+            echo.
+            set "MOE_CACHE_MIB_INPUT=Default"
+            set /p "MOE_CACHE_MIB_INPUT=Enter moe-cache-mib MiB [Default = keep INI values]: "
+            if "!MOE_CACHE_MIB_INPUT!"=="" set "MOE_CACHE_MIB_INPUT=Default"
+            if /I not "!MOE_CACHE_MIB_INPUT!"=="Default" (
+                set "OVERRIDE_MOE_CACHE_MIB=!MOE_CACHE_MIB_INPUT!"
+                set "MOE_CACHE_MIB=!MOE_CACHE_MIB_INPUT!"
+            ) else (
+                set "MOE_CACHE_MIB=Default (INI)"
+            )
+        ) else (
+            echo Selected INI has no moe-cache-mib preset. Skipping moe-cache-mib prompt.
+        )
+
+        if "!HAS_MOE_CACHE_CPU_SHARE!"=="1" (
+            echo.
+            set "MOE_CACHE_CPU_SHARE_INPUT=Default"
+            set /p "MOE_CACHE_CPU_SHARE_INPUT=Enter moe-cache-cpu-share [Default = keep INI values, e.g. 0.9]: "
+            if "!MOE_CACHE_CPU_SHARE_INPUT!"=="" set "MOE_CACHE_CPU_SHARE_INPUT=Default"
+            if /I not "!MOE_CACHE_CPU_SHARE_INPUT!"=="Default" (
+                set "OVERRIDE_MOE_CACHE_CPU_SHARE=!MOE_CACHE_CPU_SHARE_INPUT!"
+                set "MOE_CACHE_CPU_SHARE=!MOE_CACHE_CPU_SHARE_INPUT!"
+            ) else (
+                set "MOE_CACHE_CPU_SHARE=Default (INI)"
+            )
+        ) else (
+            echo Selected INI has no moe-cache-cpu-share preset. Skipping moe-cache-cpu-share prompt.
+        )
+
+        REM --- Apply overrides to a temp INI copy only when needed ---
+        if defined OVERRIDE_CPU_MOE set "NEED_PATCH=1"
+        if defined OVERRIDE_MOE_CACHE_MIB set "NEED_PATCH=1"
+        if defined OVERRIDE_MOE_CACHE_CPU_SHARE set "NEED_PATCH=1"
+
+        if defined NEED_PATCH (
             set "PRESET_TMP=%TEMP%\llama_universal_preset.ini"
             copy /Y "!PRESET_SOURCE!" "!PRESET_TMP!" >nul
             if errorlevel 1 (
@@ -123,25 +189,23 @@ if "%COUNT%"=="0" (
             ) else (
                 where powershell >nul 2>&1
                 if !errorlevel! equ 0 (
-                    powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET_TMP; $v=$env:MOE_CACHE_MIB; (Get-Content -LiteralPath $p) -replace '^moe-cache-mib\s*=.*$',('moe-cache-mib = ' + $v) | Set-Content -LiteralPath $p -Encoding ASCII"
+                    powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET_TMP; $t=Get-Content -LiteralPath $p -Raw; if($env:OVERRIDE_CPU_MOE){ $t=[regex]::Replace($t,'(?m)^cpu-moe\s*=.*$','cpu-moe = ' + $env:OVERRIDE_CPU_MOE) }; if($env:OVERRIDE_MOE_CACHE_MIB){ $t=[regex]::Replace($t,'(?m)^moe-cache-mib\s*=.*$','moe-cache-mib = ' + $env:OVERRIDE_MOE_CACHE_MIB) }; if($env:OVERRIDE_MOE_CACHE_CPU_SHARE){ $t=[regex]::Replace($t,'(?m)^moe-cache-cpu-share\s*=.*$','moe-cache-cpu-share = ' + $env:OVERRIDE_MOE_CACHE_CPU_SHARE) }; Set-Content -LiteralPath $p -Value $t -Encoding ASCII"
                     if !errorlevel! neq 0 (
-                        echo WARNING: Could not patch moe-cache-mib in temp INI. Using original INI.
+                        echo WARNING: Could not patch temp INI. Using original INI.
                         set "PRESET_USED=!PRESET_SOURCE!"
                         set "PRESET_FILE=!PRESET_SOURCE!"
                     ) else (
-                        echo Patched temp preset: moe-cache-mib = !MOE_CACHE_MIB!
+                        echo Patched temp preset overrides.
                         set "PRESET_USED=!PRESET_TMP!"
                         set "PRESET_FILE=!PRESET_TMP!"
                     )
                 ) else (
-                    echo WARNING: PowerShell not found. Using original INI values ^(no moe-cache-mib override^).
+                    echo WARNING: PowerShell not found. Using original INI values ^(no overrides^).
                     set "PRESET_USED=!PRESET_SOURCE!"
                     set "PRESET_FILE=!PRESET_SOURCE!"
                 )
             )
         ) else (
-            echo.
-            echo Selected INI has no moe-cache-mib preset. Skipping moe-cache-mib prompt.
             set "PRESET_USED=!PRESET_SOURCE!"
             set "PRESET_FILE=!PRESET_SOURCE!"
         )
@@ -157,8 +221,9 @@ echo fit mode:          %FIT_MODE%
 echo fit-ctx minimum:   %FIT_CTX%
 echo port:              %PORT%
 if /I not "%PRESET_SOURCE%"=="NONE" (
-    findstr /I /C:"moe-cache-mib" "!PRESET_SOURCE!" >nul 2>&1
-    if !errorlevel! equ 0 echo moe-cache-mib:     %MOE_CACHE_MIB% MiB
+    if "%HAS_CPU_MOE%"=="1" echo cpu-moe:           %CPU_MOE%
+    if "%HAS_MOE_CACHE_MIB%"=="1" echo moe-cache-mib:     %MOE_CACHE_MIB%
+    if "%HAS_MOE_CACHE_CPU_SHARE%"=="1" echo moe-cache-cpu-share: %MOE_CACHE_CPU_SHARE%
 )
 echo.
 echo Normal GGUF models can stay directly in the models folder.
