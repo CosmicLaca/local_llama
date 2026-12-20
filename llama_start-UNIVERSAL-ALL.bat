@@ -7,6 +7,7 @@ set "SERVER=%~dp0llama\llama-server.exe"
 set "DEFAULT_PRESET=universal.ini"
 set "DEFAULT_FIT_CTX=8192"
 set "DEFAULT_MOE_CACHE_MIB=2048"
+set "DEFAULT_PORT=8080"
 
 if not exist "%MODELS%" (
     echo ERROR: Model directory not found: "%MODELS%"
@@ -44,6 +45,11 @@ echo.
 set "FIT_CTX=%DEFAULT_FIT_CTX%"
 set /p "FIT_CTX=Enter --fit-ctx minimum [%DEFAULT_FIT_CTX%]: "
 if "!FIT_CTX!"=="" set "FIT_CTX=%DEFAULT_FIT_CTX%"
+
+REM --- Select port ---
+set "PORT=%DEFAULT_PORT%"
+set /p "PORT=Enter --port [%DEFAULT_PORT%]: "
+if "!PORT!"=="" set "PORT=%DEFAULT_PORT%"
 
 REM --- Detect preset INI files ---
 set "COUNT=0"
@@ -135,12 +141,13 @@ if "%COUNT%"=="0" (
 )
 
 echo.
-echo Starting llama.cpp router on http://127.0.0.1:8080/v1
+echo Starting llama.cpp router on http://127.0.0.1:%PORT%/v1
 echo Models directory:  "%MODELS%"
 echo Preset INI source: %PRESET_SOURCE%
 echo Preset INI used:   %PRESET_USED%
 echo fit mode:          %FIT_MODE%
 echo fit-ctx minimum:   %FIT_CTX%
+echo port:              %PORT%
 if /I not "%PRESET_SOURCE%"=="NONE" echo moe-cache-mib:     %MOE_CACHE_MIB% MiB
 echo.
 echo Normal GGUF models can stay directly in the models folder.
@@ -157,9 +164,9 @@ echo NOTE: --fit is controlled here (bat) only.
 echo.
 
 if defined PRESET_FILE (
-    "%SERVER%" --models-dir "%MODELS%" --models-preset "!PRESET_FILE!" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port 8080 --fit %FIT_MODE% --fit-ctx %FIT_CTX% -ngl 99 -t 8 --parallel 1 --flash-attn on --jinja --no-webui
+    "%SERVER%" --models-dir "%MODELS%" --models-preset "!PRESET_FILE!" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port %PORT% --fit %FIT_MODE% --fit-ctx %FIT_CTX% -ngl 99 -t 8 --parallel 1 --flash-attn on --jinja --no-webui
 ) else (
-    "%SERVER%" --models-dir "%MODELS%" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port 8080 --fit %FIT_MODE% --fit-ctx %FIT_CTX% -ngl 99 -t 8 --parallel 1 --flash-attn on --jinja --no-webui
+    "%SERVER%" --models-dir "%MODELS%" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port %PORT% --fit %FIT_MODE% --fit-ctx %FIT_CTX% -ngl 99 -t 8 --parallel 1 --flash-attn on --jinja --no-webui
 )
 
 endlocal
