@@ -105,37 +105,45 @@ if "%COUNT%"=="0" (
         )
     )
 
-    REM --- Only when an INI is selected: ask for moe-cache-mib and create temp patched copy ---
+    REM --- Only when an INI is selected: ask/patch moe-cache-mib only if the INI contains it ---
     if /I not "!PRESET_SOURCE!"=="NONE" (
-        echo.
-        set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
-        set /p "MOE_CACHE_MIB=Enter moe-cache-mib (MiB) for MoE models [%DEFAULT_MOE_CACHE_MIB%]: "
-        if "!MOE_CACHE_MIB!"=="" set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
+        findstr /I /C:"moe-cache-mib" "!PRESET_SOURCE!" >nul 2>&1
+        if !errorlevel! equ 0 (
+            echo.
+            set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
+            set /p "MOE_CACHE_MIB=Enter moe-cache-mib (MiB) for MoE models [%DEFAULT_MOE_CACHE_MIB%]: "
+            if "!MOE_CACHE_MIB!"=="" set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
 
-        set "PRESET_TMP=%TEMP%\llama_universal_preset.ini"
-        copy /Y "!PRESET_SOURCE!" "!PRESET_TMP!" >nul
-        if errorlevel 1 (
-            echo WARNING: Could not create temp preset copy. Using original INI.
-            set "PRESET_USED=!PRESET_SOURCE!"
-            set "PRESET_FILE=!PRESET_SOURCE!"
-        ) else (
-            where powershell >nul 2>&1
-            if !errorlevel! equ 0 (
-                powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET_TMP; $v=$env:MOE_CACHE_MIB; (Get-Content -LiteralPath $p) -replace '^moe-cache-mib\s*=.*$',('moe-cache-mib = ' + $v) | Set-Content -LiteralPath $p -Encoding ASCII"
-                if !errorlevel! neq 0 (
-                    echo WARNING: Could not patch moe-cache-mib in temp INI. Using original INI.
-                    set "PRESET_USED=!PRESET_SOURCE!"
-                    set "PRESET_FILE=!PRESET_SOURCE!"
-                ) else (
-                    echo Patched temp preset: moe-cache-mib = !MOE_CACHE_MIB!
-                    set "PRESET_USED=!PRESET_TMP!"
-                    set "PRESET_FILE=!PRESET_TMP!"
-                )
-            ) else (
-                echo WARNING: PowerShell not found. Using original INI values ^(no moe-cache-mib override^).
+            set "PRESET_TMP=%TEMP%\llama_universal_preset.ini"
+            copy /Y "!PRESET_SOURCE!" "!PRESET_TMP!" >nul
+            if errorlevel 1 (
+                echo WARNING: Could not create temp preset copy. Using original INI.
                 set "PRESET_USED=!PRESET_SOURCE!"
                 set "PRESET_FILE=!PRESET_SOURCE!"
+            ) else (
+                where powershell >nul 2>&1
+                if !errorlevel! equ 0 (
+                    powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET_TMP; $v=$env:MOE_CACHE_MIB; (Get-Content -LiteralPath $p) -replace '^moe-cache-mib\s*=.*$',('moe-cache-mib = ' + $v) | Set-Content -LiteralPath $p -Encoding ASCII"
+                    if !errorlevel! neq 0 (
+                        echo WARNING: Could not patch moe-cache-mib in temp INI. Using original INI.
+                        set "PRESET_USED=!PRESET_SOURCE!"
+                        set "PRESET_FILE=!PRESET_SOURCE!"
+                    ) else (
+                        echo Patched temp preset: moe-cache-mib = !MOE_CACHE_MIB!
+                        set "PRESET_USED=!PRESET_TMP!"
+                        set "PRESET_FILE=!PRESET_TMP!"
+                    )
+                ) else (
+                    echo WARNING: PowerShell not found. Using original INI values ^(no moe-cache-mib override^).
+                    set "PRESET_USED=!PRESET_SOURCE!"
+                    set "PRESET_FILE=!PRESET_SOURCE!"
+                )
             )
+        ) else (
+            echo.
+            echo Selected INI has no moe-cache-mib preset. Skipping moe-cache-mib prompt.
+            set "PRESET_USED=!PRESET_SOURCE!"
+            set "PRESET_FILE=!PRESET_SOURCE!"
         )
     )
 )
@@ -148,7 +156,10 @@ echo Preset INI used:   %PRESET_USED%
 echo fit mode:          %FIT_MODE%
 echo fit-ctx minimum:   %FIT_CTX%
 echo port:              %PORT%
-if /I not "%PRESET_SOURCE%"=="NONE" echo moe-cache-mib:     %MOE_CACHE_MIB% MiB
+if /I not "%PRESET_SOURCE%"=="NONE" (
+    findstr /I /C:"moe-cache-mib" "!PRESET_SOURCE!" >nul 2>&1
+    if !errorlevel! equ 0 echo moe-cache-mib:     %MOE_CACHE_MIB% MiB
+)
 echo.
 echo Normal GGUF models can stay directly in the models folder.
 echo Vision models must be placed in their own subfolder together
