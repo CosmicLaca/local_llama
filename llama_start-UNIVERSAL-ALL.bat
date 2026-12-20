@@ -26,6 +26,20 @@ echo   llama.cpp UNIVERSAL launcher
 echo ==================================================
 echo.
 
+REM --- Select --fit mode (on/off) ---
+echo.
+echo Select --fit mode:
+echo   1^) on  ^(default^)
+echo   2^) off
+set "FIT_CHOICE=1"
+set /p "FIT_CHOICE=Select --fit by number [1 = on]: "
+if "!FIT_CHOICE!"=="" set "FIT_CHOICE=1"
+if "!FIT_CHOICE!"=="1" set "FIT_MODE=on"
+if /I "!FIT_CHOICE!"=="on" set "FIT_MODE=on"
+if "!FIT_CHOICE!"=="2" set "FIT_MODE=off"
+if /I "!FIT_CHOICE!"=="off" set "FIT_MODE=off"
+if not defined FIT_MODE set "FIT_MODE=on"
+
 REM --- Select fit-ctx (minimum; max is managed by --fit) ---
 set "FIT_CTX=%DEFAULT_FIT_CTX%"
 set /p "FIT_CTX=Enter --fit-ctx minimum [%DEFAULT_FIT_CTX%]: "
@@ -103,6 +117,7 @@ echo Starting llama.cpp router on http://127.0.0.1:8080/v1
 echo Models directory: "%MODELS%"
 echo Preset INI source: "%PRESET_SOURCE%"
 echo Preset INI used:    "%PRESET%"
+echo fit mode:           %FIT_MODE%
 echo fit-ctx minimum:    %FIT_CTX%
 echo moe-cache-mib:      %MOE_CACHE_MIB% MiB (patched into temp INI when PowerShell is available)
 echo.
@@ -119,6 +134,6 @@ echo overrides are loaded from the selected INI via --models-preset.
 echo NOTE: --fit is controlled here (bat) only. Cache/context limits are fit-managed.
 echo.
 
-"%SERVER%" --models-dir "%MODELS%" --models-preset "%PRESET%" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port 8080 --fit on --fit-ctx %FIT_CTX% -ngl 99 -t 8 --parallel 1 --flash-attn on --jinja --no-webui
+"%SERVER%" --models-dir "%MODELS%" --models-preset "%PRESET%" --models-max 1 --models-autoload --mmproj-auto --host 127.0.0.1 --port 8080 --fit %FIT_MODE% --fit-ctx %FIT_CTX% -ngl 99 -t 8 --parallel 1 --flash-attn on --jinja --no-webui
 
 endlocal
