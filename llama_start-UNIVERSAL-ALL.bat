@@ -6,6 +6,7 @@ set "MODELS=%~dp0models"
 set "SERVER=%~dp0llama\llama-server.exe"
 set "DEFAULT_PRESET=universal.ini"
 set "DEFAULT_FIT_CTX=8192"
+set "DEFAULT_MOE_CACHE_MIB=2048"
 
 if not exist "%MODELS%" (
     echo ERROR: Model directory not found: "%MODELS%"
@@ -29,6 +30,11 @@ REM --- Select fit-ctx (minimum; max is managed by --fit) ---
 set "FIT_CTX=%DEFAULT_FIT_CTX%"
 set /p "FIT_CTX=Enter --fit-ctx minimum [%DEFAULT_FIT_CTX%]: "
 if "!FIT_CTX!"=="" set "FIT_CTX=%DEFAULT_FIT_CTX%"
+
+REM --- Select moe-cache-mib (MiB) for MoE models in INI ---
+set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
+set /p "MOE_CACHE_MIB=Enter moe-cache-mib (MiB) for MoE models [%DEFAULT_MOE_CACHE_MIB%]: "
+if "!MOE_CACHE_MIB!"=="" set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
 
 REM --- Select preset INI ---
 echo.
@@ -62,19 +68,43 @@ if "!PRESET_NAME!"=="" (
     set "PRESET_NAME=%DEFAULT_PRESET%"
 )
 
-set "PRESET=%~dp0!PRESET_NAME!"
+set "PRESET_SOURCE=%~dp0!PRESET_NAME!"
 
-if not exist "%PRESET%" (
-    echo ERROR: Preset INI not found: "%PRESET%"
+if not exist "%PRESET_SOURCE%" (
+    echo ERROR: Preset INI not found: "%PRESET_SOURCE%"
     pause
     exit /b 1
+)
+
+REM --- Create temp INI copy and patch moe-cache-mib (PowerShell used for text replace) ---
+set "PRESET=%TEMP%\llama_universal_preset.ini"
+copy /Y "%PRESET_SOURCE%" "%PRESET%" >nul
+if errorlevel 1 (
+    echo WARNING: Could not create temp preset copy. Using original INI.
+    set "PRESET=%PRESET_SOURCE%"
+) else (
+    where powershell >nul 2>&1
+    if !errorlevel! equ 0 (
+        powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET; $v=$env:MOE_CACHE_MIB; (Get-Content -LiteralPath $p) -replace '^moe-cache-mib\s*=.*$',('moe-cache-mib = ' + $v) | Set-Content -LiteralPath $p -Encoding ASCII"
+        if !errorlevel! neq 0 (
+            echo WARNING: Could not patch moe-cache-mib in temp INI. Using original INI values.
+            set "PRESET=%PRESET_SOURCE%"
+        ) else (
+            echo Patched temp preset: moe-cache-mib = !MOE_CACHE_MIB!
+        )
+    ) else (
+        echo WARNING: PowerShell not found. Using original INI values ^(no moe-cache-mib override^).
+        set "PRESET=%PRESET_SOURCE%"
+    )
 )
 
 echo.
 echo Starting llama.cpp router on http://127.0.0.1:8080/v1
 echo Models directory: "%MODELS%"
-echo Preset INI: "%PRESET%"
-echo fit-ctx minimum: %FIT_CTX%
+echo Preset INI source: "%PRESET_SOURCE%"
+echo Preset INI used:    "%PRESET%"
+echo fit-ctx minimum:    %FIT_CTX%
+echo moe-cache-mib:      %MOE_CACHE_MIB% MiB (patched into temp INI when PowerShell is available)
 echo.
 echo Normal GGUF models can stay directly in the models folder.
 echo Vision models must be placed in their own subfolder together
