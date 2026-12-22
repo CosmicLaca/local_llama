@@ -34,8 +34,18 @@ When a selected INI contains MoE-related keys, the launcher can detect them and 
 
 If the selected INI does **not** contain those keys, the prompts are skipped automatically.
 
+### KV cache type override prompt (only when relevant)
+When a selected INI contains `cache-type-k` and/or `cache-type-v`, the launcher can prompt for one value to apply to both keys:
+
+- **`Default`**: keep INI values
+- **`q4_0`**: use `q4_0` for all `cache-type-k` and `cache-type-v` values
+- **`q8_0`**: use `q8_0` for all `cache-type-k` and `cache-type-v` values
+- **`f16`**: use `f16` for all `cache-type-k` and `cache-type-v` values
+
+If the selected INI does **not** contain those keys, the prompt is skipped automatically.
+
 ### Safe temp-preset patching
-When you override MoE values:
+When you override MoE or KV cache type values:
 - the selected INI is copied to a temp file (`%TEMP%\llama_universal_preset.ini`) via `cmd.exe`
 - only the selected key(s) are patched (via PowerShell)
 - the **original INI is not modified**
@@ -77,7 +87,7 @@ These templates use placeholder model IDs and paths.
 - (Optional) `mmproj` GGUF files for vision/media models
 - (Optional) LoRA GGUF files
 - (Optional) speculative draft/MTP/dflash model files
-- **PowerShell** (recommended) for INI override patching (`moe-cache-mib`, `moe-cache-cpu-share`, `cpu-moe`)
+- **PowerShell** (recommended) for INI override patching (`moe-cache-mib`, `moe-cache-cpu-share`, `cpu-moe`, `cache-type-k`, `cache-type-v`)
 
 > The launcher itself runs in `cmd.exe`. PowerShell is only used for optional temp-INI text patching.
 

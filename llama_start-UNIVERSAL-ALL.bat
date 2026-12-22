@@ -67,9 +67,12 @@ set "PRESET_FILE="
 set "MOE_CACHE_MIB=%DEFAULT_MOE_CACHE_MIB%"
 set "MOE_CACHE_CPU_SHARE=%DEFAULT_MOE_CACHE_CPU_SHARE%"
 set "CPU_MOE=Default"
+set "CACHE_TYPE=Default (INI)"
 set "OVERRIDE_CPU_MOE="
 set "OVERRIDE_MOE_CACHE_MIB="
 set "OVERRIDE_MOE_CACHE_CPU_SHARE="
+set "OVERRIDE_CACHE_TYPE_K="
+set "OVERRIDE_CACHE_TYPE_V="
 
 if "%COUNT%"=="0" (
     echo.
@@ -111,17 +114,23 @@ if "%COUNT%"=="0" (
         )
     )
 
-    REM --- Only when an INI is selected: detect supported MoE keys and ask overrides ---
+    REM --- Only when an INI is selected: detect supported keys and ask overrides ---
     if /I not "!PRESET_SOURCE!"=="NONE" (
         set "HAS_CPU_MOE=0"
         set "HAS_MOE_CACHE_MIB=0"
         set "HAS_MOE_CACHE_CPU_SHARE=0"
+        set "HAS_CACHE_TYPE_K=0"
+        set "HAS_CACHE_TYPE_V=0"
         findstr /I /R "^cpu-moe" "!PRESET_SOURCE!" >nul 2>&1
         if !errorlevel! equ 0 set "HAS_CPU_MOE=1"
         findstr /I /R "^moe-cache-mib" "!PRESET_SOURCE!" >nul 2>&1
         if !errorlevel! equ 0 set "HAS_MOE_CACHE_MIB=1"
         findstr /I /R "^moe-cache-cpu-share" "!PRESET_SOURCE!" >nul 2>&1
         if !errorlevel! equ 0 set "HAS_MOE_CACHE_CPU_SHARE=1"
+        findstr /I /R "^cache-type-k" "!PRESET_SOURCE!" >nul 2>&1
+        if !errorlevel! equ 0 set "HAS_CACHE_TYPE_K=1"
+        findstr /I /R "^cache-type-v" "!PRESET_SOURCE!" >nul 2>&1
+        if !errorlevel! equ 0 set "HAS_CACHE_TYPE_V=1"
 
         if "!HAS_CPU_MOE!"=="1" (
             echo.
@@ -174,10 +183,47 @@ if "%COUNT%"=="0" (
             echo Selected INI has no moe-cache-cpu-share preset. Skipping moe-cache-cpu-share prompt.
         )
 
+        if "!HAS_CACHE_TYPE_K!"=="1" (
+            set "HAS_CACHE_TYPE=1"
+        ) else if "!HAS_CACHE_TYPE_V!"=="1" (
+            set "HAS_CACHE_TYPE=1"
+        ) else (
+            set "HAS_CACHE_TYPE=0"
+        )
+
+        if "!HAS_CACHE_TYPE!"=="1" (
+            echo.
+            echo Select KV cache type ^(cache-type-k / cache-type-v^):
+            echo   1^) Default ^(keep INI values^)
+            echo   2^) q4_0
+            echo   3^) q8_0
+            echo   4^) f16
+            set "CACHE_TYPE_CHOICE=1"
+            set /p "CACHE_TYPE_CHOICE=Select cache type by number [1 = Default]: "
+            if "!CACHE_TYPE_CHOICE!"=="" set "CACHE_TYPE_CHOICE=1"
+            set "CACHE_TYPE=Default (INI)"
+            if "!CACHE_TYPE_CHOICE!"=="1" set "CACHE_TYPE=Default (INI)"
+            if /I "!CACHE_TYPE_CHOICE!"=="Default" set "CACHE_TYPE=Default (INI)"
+            if "!CACHE_TYPE_CHOICE!"=="2" set "CACHE_TYPE=q4_0"
+            if /I "!CACHE_TYPE_CHOICE!"=="q4_0" set "CACHE_TYPE=q4_0"
+            if "!CACHE_TYPE_CHOICE!"=="3" set "CACHE_TYPE=q8_0"
+            if /I "!CACHE_TYPE_CHOICE!"=="q8_0" set "CACHE_TYPE=q8_0"
+            if "!CACHE_TYPE_CHOICE!"=="4" set "CACHE_TYPE=f16"
+            if /I "!CACHE_TYPE_CHOICE!"=="f16" set "CACHE_TYPE=f16"
+            if /I not "!CACHE_TYPE!"=="Default (INI)" (
+                if "!HAS_CACHE_TYPE_K!"=="1" set "OVERRIDE_CACHE_TYPE_K=!CACHE_TYPE!"
+                if "!HAS_CACHE_TYPE_V!"=="1" set "OVERRIDE_CACHE_TYPE_V=!CACHE_TYPE!"
+            )
+        ) else (
+            echo Selected INI has no cache-type-k/cache-type-v preset. Skipping cache type prompt.
+        )
+
         REM --- Apply overrides to a temp INI copy only when needed ---
         if defined OVERRIDE_CPU_MOE set "NEED_PATCH=1"
         if defined OVERRIDE_MOE_CACHE_MIB set "NEED_PATCH=1"
         if defined OVERRIDE_MOE_CACHE_CPU_SHARE set "NEED_PATCH=1"
+        if defined OVERRIDE_CACHE_TYPE_K set "NEED_PATCH=1"
+        if defined OVERRIDE_CACHE_TYPE_V set "NEED_PATCH=1"
 
         if defined NEED_PATCH (
             set "PRESET_TMP=%TEMP%\llama_universal_preset.ini"
@@ -189,7 +235,7 @@ if "%COUNT%"=="0" (
             ) else (
                 where powershell >nul 2>&1
                 if !errorlevel! equ 0 (
-                    powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET_TMP; $t=Get-Content -LiteralPath $p -Raw; if($env:OVERRIDE_CPU_MOE){ $t=[regex]::Replace($t,'(?m)^cpu-moe\s*=.*$','cpu-moe = ' + $env:OVERRIDE_CPU_MOE) }; if($env:OVERRIDE_MOE_CACHE_MIB){ $t=[regex]::Replace($t,'(?m)^moe-cache-mib\s*=.*$','moe-cache-mib = ' + $env:OVERRIDE_MOE_CACHE_MIB) }; if($env:OVERRIDE_MOE_CACHE_CPU_SHARE){ $t=[regex]::Replace($t,'(?m)^moe-cache-cpu-share\s*=.*$','moe-cache-cpu-share = ' + $env:OVERRIDE_MOE_CACHE_CPU_SHARE) }; Set-Content -LiteralPath $p -Value $t -Encoding ASCII"
+                    powershell -NoProfile -ExecutionPolicy Bypass -Command "$p=$env:PRESET_TMP; $t=Get-Content -LiteralPath $p -Raw; if($env:OVERRIDE_CPU_MOE){ $t=[regex]::Replace($t,'(?m)^cpu-moe\s*=.*$','cpu-moe = ' + $env:OVERRIDE_CPU_MOE) }; if($env:OVERRIDE_MOE_CACHE_MIB){ $t=[regex]::Replace($t,'(?m)^moe-cache-mib\s*=.*$','moe-cache-mib = ' + $env:OVERRIDE_MOE_CACHE_MIB) }; if($env:OVERRIDE_MOE_CACHE_CPU_SHARE){ $t=[regex]::Replace($t,'(?m)^moe-cache-cpu-share\s*=.*$','moe-cache-cpu-share = ' + $env:OVERRIDE_MOE_CACHE_CPU_SHARE) }; if($env:OVERRIDE_CACHE_TYPE_K){ $t=[regex]::Replace($t,'(?m)^cache-type-k\s*=.*$','cache-type-k = ' + $env:OVERRIDE_CACHE_TYPE_K) }; if($env:OVERRIDE_CACHE_TYPE_V){ $t=[regex]::Replace($t,'(?m)^cache-type-v\s*=.*$','cache-type-v = ' + $env:OVERRIDE_CACHE_TYPE_V) }; Set-Content -LiteralPath $p -Value $t -Encoding ASCII"
                     if !errorlevel! neq 0 (
                         echo WARNING: Could not patch temp INI. Using original INI.
                         set "PRESET_USED=!PRESET_SOURCE!"
@@ -224,6 +270,7 @@ if /I not "%PRESET_SOURCE%"=="NONE" (
     if "%HAS_CPU_MOE%"=="1" echo cpu-moe:           %CPU_MOE%
     if "%HAS_MOE_CACHE_MIB%"=="1" echo moe-cache-mib:     %MOE_CACHE_MIB%
     if "%HAS_MOE_CACHE_CPU_SHARE%"=="1" echo moe-cache-cpu-share: %MOE_CACHE_CPU_SHARE%
+    if "%HAS_CACHE_TYPE%"=="1" echo cache-type-k/v:    %CACHE_TYPE%
 )
 echo.
 echo Normal GGUF models can stay directly in the models folder.
